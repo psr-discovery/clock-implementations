@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+-   `bag2/clock` and `nexusphp/clock` are instantiated automatically. `bag2/clock` returns PHP's default timezone and `nexusphp/clock` returns UTC. They rank below every clock 1.0.0 built except `arokettu/system-clock`.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added

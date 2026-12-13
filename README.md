@@ -30,6 +30,7 @@ Successful discovery requires the presence of a compatible implementation in the
 The following `psr/clock-implementation` implementations are discovered and instantiated automatically:
 
 -   [arokettu/system-clock](https://github.com/arokettu/php-system-clock) ^2.0
+-   [bag2/clock](https://github.com/bag2php/clock) ^1.0
 -   [beste/clock](https://github.com/beste/clock) ^2.3 | ^3.0 | ^4.0
 -   [cakephp/chronos](https://github.com/cakephp/chronos) ^3.1
 -   [ergebnis/clock](https://github.com/ergebnis/clock) ^2.9
@@ -37,6 +38,7 @@ The following `psr/clock-implementation` implementations are discovered and inst
 -   [lcobucci/clock](https://github.com/lcobucci/clock) ^2.3 | ^3.0
 -   [lendable/clock](https://github.com/Lendable/clock) ^2.2 | ^3.0 | ^4.0
 -   [nesbot/carbon](https://github.com/CarbonPHP/carbon) ^2.69 | ^3.0
+-   [nexusphp/clock](https://github.com/NexusPHP/clock) ^1.0
 -   [okvpn/clock-lts](https://github.com/okvpn/clock-lts) ^1.0
 -   [orisai/clock](https://github.com/orisai/clock) ^1.1
 -   [sanmai/duoclock](https://github.com/sanmai/DuoClock) ^0.1
@@ -90,7 +92,7 @@ foreach ($clocks as $clock) {
 
 PSR-20 does not say which timezone `now()` returns, and the supported clocks differ:
 
--   `ergebnis/clock`, `eventsauce/clock`, `lendable/clock` and `wikimedia/timestamp` always return UTC.
+-   `ergebnis/clock`, `eventsauce/clock`, `lendable/clock`, `nexusphp/clock` and `wikimedia/timestamp` always return UTC.
 -   The others return PHP's default timezone. `lcobucci/clock`, `okvpn/clock-lts` and `orisai/clock` read it when the clock is created, and `symfony/clock` reads it when a Symfony clock is first used in the process, so a later `date_default_timezone_set()` does not reach them.
 
 Set the timezone yourself where it matters:

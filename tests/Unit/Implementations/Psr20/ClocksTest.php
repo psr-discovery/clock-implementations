@@ -64,6 +64,7 @@ it('leaves out the releases of a package that lack the PSR-20 class it names', f
 })->with([
     'aeon-php/calendar' => ['aeon-php/calendar', '1.0.9', '1.0.11'],
     'arokettu/system-clock' => ['arokettu/system-clock', '1.0.0', '2.0.0'],
+    'bag2/clock' => ['bag2/clock', '0.1.0', '1.0.0'],
     'beste/clock' => ['beste/clock', '2.2.0', '2.3.0'],
     'cakephp/chronos' => ['cakephp/chronos', '3.0.4', '3.1.0'],
     'ergebnis/clock' => ['ergebnis/clock', '2.8.0', '2.9.0'],
@@ -144,6 +145,7 @@ dataset('installed implementations', [
     'ergebnis/clock',
     'lendable/clock',
     'orisai/clock',
+    'bag2/clock',
     'arokettu/system-clock',
 ]);
 
@@ -162,6 +164,8 @@ it('lists its candidates in priority order', function (): void {
         'ergebnis/clock',
         'lendable/clock',
         'orisai/clock',
+        'bag2/clock',
+        'nexusphp/clock',
         'arokettu/system-clock',
     ]);
 });
@@ -217,6 +221,7 @@ it('builds a clock that tells the time in the default timezone of PHP', function
     'sanmai/duoclock',
     'cakephp/chronos',
     'orisai/clock',
+    'bag2/clock',
     'arokettu/system-clock',
 ]);
 

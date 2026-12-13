@@ -25,6 +25,7 @@
     },
     "require-dev": {
         "arokettu/system-clock": "^2.0",
+        "bag2/clock": "^1.0",
         "beste/clock": "^2.3 || ^3.0 || ^4.0",
         "cakephp/chronos": "^3.1",
         "ergebnis/clock": "^2.9",
