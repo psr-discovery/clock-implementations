@@ -145,8 +145,8 @@ dataset('installed implementations', [
     'ergebnis/clock',
     'lendable/clock',
     'orisai/clock',
-    'bag2/clock',
     'arokettu/system-clock',
+    'bag2/clock',
 ]);
 
 it('lists its candidates in priority order', function (): void {
@@ -164,9 +164,9 @@ it('lists its candidates in priority order', function (): void {
         'ergebnis/clock',
         'lendable/clock',
         'orisai/clock',
+        'arokettu/system-clock',
         'bag2/clock',
         'nexusphp/clock',
-        'arokettu/system-clock',
     ]);
 });
 
@@ -221,8 +221,8 @@ it('builds a clock that tells the time in the default timezone of PHP', function
     'sanmai/duoclock',
     'cakephp/chronos',
     'orisai/clock',
-    'bag2/clock',
     'arokettu/system-clock',
+    'bag2/clock',
 ]);
 
 it('builds a clock that tells the time in UTC whatever the default timezone of PHP is', function (string $package): void {

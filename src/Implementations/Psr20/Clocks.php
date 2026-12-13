@@ -137,6 +137,12 @@ final class Clocks extends Implementation implements ClocksContract
         ));
 
         self::$candidates->add(CandidateEntity::create(
+            package: 'arokettu/system-clock',
+            version: '^2.0',
+            builder: static fn (string $class = '\Arokettu\Clock\SystemClock'): object => new $class(),
+        ));
+
+        self::$candidates->add(CandidateEntity::create(
             package: 'bag2/clock',
             version: '^1.0',
             builder: static fn (string $class = '\Bag2\Clock\StandardClock'): object => new $class(),
@@ -146,12 +152,6 @@ final class Clocks extends Implementation implements ClocksContract
             package: 'nexusphp/clock',
             version: '^1.0',
             builder: static fn (string $class = '\Nexus\Clock\SystemClock'): object => new $class(),
-        ));
-
-        self::$candidates->add(CandidateEntity::create(
-            package: 'arokettu/system-clock',
-            version: '^2.0',
-            builder: static fn (string $class = '\Arokettu\Clock\SystemClock'): object => new $class(),
         ));
 
         return self::$candidates;
