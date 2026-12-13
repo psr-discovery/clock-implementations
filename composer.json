@@ -1,0 +1,103 @@
+{
+    "name": "psr-discovery/clock-implementations",
+    "description": "Lightweight library that discovers available PSR-20 Clock implementations by searching for a list of well-known packages that implement the relevant interface, and returns an instance of the first one that is found.",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "psr",
+        "discovery",
+        "psr-20",
+        "clock",
+        "clock-implementation"
+    ],
+    "authors": [
+        {
+            "name": "Evan Sims",
+            "email": "hello@evansims.com",
+            "homepage": "https://evansims.com/"
+        }
+    ],
+    "homepage": "https://github.com/psr-discovery",
+    "require": {
+        "php": "^8.2",
+        "psr-discovery/discovery": "^1.6",
+        "psr/clock": "^1.0"
+    },
+    "require-dev": {
+        "arokettu/system-clock": "^2.0",
+        "beste/clock": "^2.3 || ^3.0 || ^4.0",
+        "cakephp/chronos": "^3.1",
+        "ergebnis/clock": "^2.9",
+        "eventsauce/clock": "^1.2",
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "lcobucci/clock": "^2.3 || ^3.0",
+        "lendable/clock": "^2.2 || ^3.0 || ^4.0",
+        "mockery/mockery": "^1.6.12",
+        "nesbot/carbon": "^2.69 || ^3.0",
+        "orisai/clock": "^1.1",
+        "pestphp/pest": "^3.8",
+        "phpstan/phpstan": "^2.4",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "rector/rector": "^2.9",
+        "sanmai/duoclock": "^0.1",
+        "symfony/clock": "^6.3 || ^7.0 || ^8.0",
+        "vimeo/psalm": "^7.32",
+        "wikimedia/composer-merge-plugin": "^2.1",
+        "wikimedia/timestamp": "^5.0"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "PsrDiscovery\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "PsrDiscovery\\Tests\\": "tests"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "wikimedia/composer-merge-plugin": true
+        },
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "process-timeout": 0,
+        "sort-packages": true
+    },
+    "extra": {
+        "merge-plugin": {
+            "ignore-duplicates": false,
+            "include": [
+                "composer.local.json"
+            ],
+            "merge-dev": true,
+            "merge-extra": false,
+            "merge-extra-deep": false,
+            "merge-scripts": false,
+            "recurse": true,
+            "replace": true
+        }
+    },
+    "scripts": {
+        "pest": "@php vendor/bin/pest --compact",
+        "pest:coverage": "@php vendor/bin/pest --compact --coverage --coverage-clover=coverage/clover.xml --min=90",
+        "pest:mutate": "@php vendor/bin/pest --mutate --everything --covered-only --parallel",
+        "phpcs": "@php vendor/bin/php-cs-fixer fix --dry-run --diff",
+        "phpcs:fix": "@php vendor/bin/php-cs-fixer fix",
+        "phpstan": "@php vendor/bin/phpstan analyze",
+        "psalm": "@php vendor/bin/psalm",
+        "psalm:fix": "@php vendor/bin/psalter --issues=all",
+        "rector": "@php vendor/bin/rector process --dry-run",
+        "rector:fix": "@php vendor/bin/rector process",
+        "test": [
+            "@pest",
+            "@phpstan",
+            "@psalm",
+            "@rector",
+            "@phpcs"
+        ]
+    }
+}
