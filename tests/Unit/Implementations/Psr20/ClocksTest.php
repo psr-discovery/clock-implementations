@@ -12,6 +12,9 @@ use PsrDiscovery\Discover;
 use PsrDiscovery\Entities\CandidateEntity;
 use PsrDiscovery\Implementations\Psr20\Clocks;
 use Symfony\Component\Clock\{Clock, MockClock};
+use Tempest\Clock\{GenericClock, PsrClock};
+
+require_once __DIR__ . '/../../../Fixtures/tempest.php';
 
 beforeEach(function (): void {
     foreach ([Clocks::class] as $registry) {
@@ -111,7 +114,7 @@ it('keeps the candidates that need configuration when set() is called', function
 
     Clocks::set(CandidatesCollection::create());
 
-    expect($all->has('tempest/clock'))->toBeTrue();
+    expect($all->has('aeon-php/calendar'))->toBeTrue();
 });
 
 it('shares its singleton with Discover', function (): void {
@@ -167,13 +170,14 @@ it('lists its candidates in priority order', function (): void {
         'arokettu/system-clock',
         'bag2/clock',
         'nexusphp/clock',
+        'tempest/clock',
+        'tempest/framework',
     ]);
 });
 
 it('appends the candidates that need configuration in allCandidates()', function (): void {
     expect(array_keys(Clocks::allCandidates()->all()))->toBe([
         ...array_keys(Clocks::candidates()->all()),
-        'tempest/clock',
         'aeon-php/calendar',
     ]);
 });
@@ -202,6 +206,15 @@ it('builds the class of the package each replaces for okvpn/clock-lts and symfon
     expect(Clocks::candidates()->get('okvpn/clock-lts')?->build())->toBeInstanceOf(SystemClock::class)
         ->and(Clocks::candidates()->get('symfony/symfony')?->build())->toBeInstanceOf(Clock::class);
 });
+
+it('builds the PSR-20 clock of Tempest around its system clock for tempest/clock and tempest/framework', function (string $package): void {
+    $candidate = Clocks::candidates()->get($package);
+    $built = $candidate?->build();
+
+    expect($built)->toBeInstanceOf(PsrClock::class)
+        ->and($built?->clock)->toBeInstanceOf(GenericClock::class)
+        ->and($candidate?->getVersion())->toBe(Clocks::candidates()->get('tempest/clock')?->getVersion());
+})->with(['tempest/clock', 'tempest/framework']);
 
 it('builds a clock that tells the time in the default timezone of PHP', function (string $package): void {
     $default = date_default_timezone_get();

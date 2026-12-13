@@ -44,12 +44,13 @@ The following `psr/clock-implementation` implementations are discovered and inst
 -   [sanmai/duoclock](https://github.com/sanmai/DuoClock) ^0.1
 -   [symfony/clock](https://github.com/symfony/clock) ^6.3 | ^7.0 | ^8.0
 -   [symfony/symfony](https://github.com/symfony/symfony) ^6.3 | ^7.0 | ^8.0
+-   [tempest/clock](https://github.com/tempestphp/tempest-clock) ^1.0 | ^2.0 | ^3.0
+-   [tempest/framework](https://github.com/tempestphp/tempest-framework) ^1.0 | ^2.0 | ^3.0
 -   [wikimedia/timestamp](https://github.com/wikimedia/mediawiki-libs-Timestamp) ^5.0
 
 The following implementations can be discovered, but require manual instantiation due to their configuration requirements:
 
 -   [aeon-php/calendar](https://github.com/aeon-php/calendar) ^1.0.11
--   [tempest/clock](https://github.com/tempestphp/tempest-clock) ^1.0 | ^2.0 | ^3.0
 
 If [a particular implementation](https://packagist.org/providers/psr/clock-implementation) is missing that you'd like to see, please open a pull request adding support.
 
@@ -92,7 +93,7 @@ foreach ($clocks as $clock) {
 
 PSR-20 does not say which timezone `now()` returns, and the supported clocks differ:
 
--   `ergebnis/clock`, `eventsauce/clock`, `lendable/clock`, `nexusphp/clock` and `wikimedia/timestamp` always return UTC.
+-   `ergebnis/clock`, `eventsauce/clock`, `lendable/clock`, `nexusphp/clock`, `tempest/clock` and `wikimedia/timestamp` always return UTC.
 -   The others return PHP's default timezone. `lcobucci/clock`, `okvpn/clock-lts` and `orisai/clock` read it when the clock is created, and `symfony/clock` reads it when a Symfony clock is first used in the process, so a later `date_default_timezone_set()` does not reach them.
 
 Set the timezone yourself where it matters:

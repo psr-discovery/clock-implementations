@@ -154,6 +154,18 @@ final class Clocks extends Implementation implements ClocksContract
             builder: static fn (string $class = '\Nexus\Clock\SystemClock'): object => new $class(),
         ));
 
+        self::$candidates->add(CandidateEntity::create(
+            package: 'tempest/clock',
+            version: '^1.0 | ^2.0 | ^3.0',
+            builder: static fn (string $class = '\Tempest\Clock\PsrClock', string $clock = '\Tempest\Clock\GenericClock'): object => new $class(new $clock()),
+        ));
+
+        self::$candidates->add(CandidateEntity::create(
+            package: 'tempest/framework',
+            version: '^1.0 | ^2.0 | ^3.0',
+            builder: static fn (string $class = '\Tempest\Clock\PsrClock', string $clock = '\Tempest\Clock\GenericClock'): object => new $class(new $clock()),
+        ));
+
         return self::$candidates;
     }
 
@@ -225,12 +237,6 @@ final class Clocks extends Implementation implements ClocksContract
         }
 
         $extendedCandidates->set(self::candidates());
-
-        $extendedCandidates->add(CandidateEntity::create(
-            package: 'tempest/clock',
-            version: '^1.0 | ^2.0 | ^3.0',
-            builder: static fn (): null => null,
-        ));
 
         $extendedCandidates->add(CandidateEntity::create(
             package: 'aeon-php/calendar',
